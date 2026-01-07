@@ -1,0 +1,43 @@
+# Tasks
+
+- [x] Prerequis & Environment Setup <!-- id: 0 -->
+    - [x] System Check (PHP, Composer, Node.js, Database) <!-- id: 1 -->
+      - [x] PHP Installed (Found v8.3.28)
+      - [x] Composer Installed (Found v2.8.4)
+      - [x] Node.js & NPM Installed (Found v22.21.1)
+      - [x] Database (MySQL) Installed (Found v8.4.3)
+- [x] Initial Setup & Architecture <!-- id: 2 -->
+    - [x] Create project directory and setup environment <!-- id: 3 -->
+    - [x] Define Tech Stack (Laravel + Vue.js/React via Inertia) <!-- id: 4 -->
+    - [x] Setup Database (MySQL) <!-- id: 5 -->
+    - [/] Core Module Implementation <!-- id: 6 -->
+        - [x] Setup Authentication (Laravel Sanctum/Breeze) <!-- id: 7 -->
+        - [x] Implement Role Based Access Control (ACL) <!-- id: 8 -->
+        - [x] Setup Global Settings (Company info, Logo, etc) <!-- id: 9 -->
+- [x] Simulation & Stress Test (20 Clients) <!-- id: 36 -->
+- [ ] Document Templates System <!-- id: 10 -->
+- [x] PIM (Product Information Management) <!-- id: 11 -->
+    - [x] Product Database Design <!-- id: 12 -->
+    - [x] Frontend Implementation (List & Forms) <!-- id: 13 -->
+- [/] Sales & CRM (The Engine) <!-- id: 14 -->
+    - [x] Customer Management <!-- id: 15 -->
+    - [x] Quotation Builder (Manual Pricing) <!-- id: 16 -->
+    - [x] Order Management <!-- id: 17 -->
+- [x] Production (MRP) <!-- id: 18 -->
+    - [x] Manufacturing Workflows <!-- id: 19 -->
+    - [x] Consumption Logs <!-- id: 20 -->
+- [x] Inventory & Supply Chain <!-- id: 21 -->
+    - [x] Stock Management (Simple Entry/Exit) <!-- id: 22 -->
+- [x] Field Service <!-- id: 23 -->
+    - [x] Interventions & Scheduling <!-- id: 24 -->
+- [x] Finance & Reporting <!-- id: 25 -->
+    - [x] Invoicing & Payments <!-- id: 26 -->
+    - [x] Petty Cash Management <!-- id: 27 -->
+    - [x] Dashboard & KPIs <!-- id: 28 -->
+- [x] Internationalization (i18n) <!-- id: 32 -->
+    - [x] Multi-language support (FR, AR, EN) <!-- id: 33 -->
+    - [x] RTL Layout Support <!-- id: 34 -->
+    - [x] Centralized Translation System <!-- id: 35 -->
+- [ ] Deployment <!-- id: 29 -->
+    - [ ] Local Testing <!-- id: 30 -->
+    - [ ] Production Deployment Setup <!-- id: 31 -->
