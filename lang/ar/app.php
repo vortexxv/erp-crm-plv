@@ -98,7 +98,21 @@ return [
     'category' => 'الفئة',
     'link' => 'ارتباط',
     'link_optional' => 'ارتباط اختياري',
-    'sales_order' => 'امر بيع',
+    
+    // Document Templates
+    'document_templates' => 'قوالب المستندات',
+    'create_template' => 'إنشاء قالب',
+    'edit_template' => 'تعديل القالب',
+    'content' => 'المحتوى',
+    'default' => 'الافتراضي',
+    'set_as_default' => 'تعيين كافتراضي',
+    'template_help' => 'قالب HTML مع عناصر نائبة: {{company_name}}, {{client_name}}, {{total}}, إلخ.',
+    'no_templates' => 'لا توجد قوالب.',
+    'quotation' => 'عرض سعر',
+    'sales_order' => 'أمر بيع',
+    'delivery_note' => 'إذن تسليم',
+    
+    'manufacturing_order' => 'أمر إنتاج',
     'manufacturing_order' => 'امر انتاج',
     'none' => 'لا يوجد',
     'general' => 'عام',

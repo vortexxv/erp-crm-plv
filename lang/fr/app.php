@@ -98,7 +98,21 @@ return [
     'category' => 'Catégorie',
     'link' => 'Lien',
     'link_optional' => 'Lien Optionnel',
+    
+    // Document Templates
+    'document_templates' => 'Modèles de Documents',
+    'create_template' => 'Créer un Modèle',
+    'edit_template' => 'Modifier le Modèle',
+    'content' => 'Contenu',
+    'default' => 'Par Défaut',
+    'set_as_default' => 'Définir par défaut',
+    'template_help' => 'Modèle HTML avec placeholders: {{company_name}}, {{client_name}}, {{total}}, etc.',
+    'no_templates' => 'Aucun modèle trouvé.',
+    'quotation' => 'Devis',
     'sales_order' => 'Commande Client',
+    'delivery_note' => 'Bon de Livraison',
+    
+    'manufacturing_order' => 'Ordre de Production',
     'manufacturing_order' => 'Ordre de Production',
     'none' => 'Aucun',
     'general' => 'Général',
