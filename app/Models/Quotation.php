@@ -6,10 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Quotation extends Model
 {
-    protected $fillable = ['client_id', 'status', 'total', 'valid_until'];
+    protected $fillable = ['client_id', 'valid_until', 'status', 'total', 'has_vat'];
 
     protected $casts = [
         'valid_until' => 'date',
+        'has_vat' => 'boolean',
     ];
 
     public function client()

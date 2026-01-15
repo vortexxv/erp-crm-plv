@@ -8,8 +8,8 @@
 ---
 
 ## ⚙️ Connection & Environment
-- **Port:** 5000
-- **URL:** [http://localhost:5000](http://localhost:5000)
+- **Port:** 8000
+- **URL:** [http://localhost:8000](http://localhost:8000)
 - **Database:** `erp_plv` (MySQL)
 - **Tech Stack:** Laravel 12, Vue.js 3, Inertia.js, Tailwind CSS, MySQL
 
@@ -60,7 +60,7 @@ npm run dev
 ## 📊 Database Status
 - ✅ **Users:** 1 (Admin)
 - ✅ **Products:** 8 sample products
-- ✅ **Clients:** 20 realistic companies
+- ✅ **Clients:** 30 realistic companies
 - ✅ **All Migrations:** Run successfully
 - ✅ **Seeders:** Simulation data loaded
 
@@ -129,9 +129,11 @@ erp-crm-plv/
 
 ## 📄 PDF Generation
 - **Library:** barryvdh/laravel-dompdf
-- **Templates:** Invoices, Quotations
+- **Templates:** Invoices, Quotations, États de Sortie (Stock Moves)
 - **Features:** Company logo, client details, line items, auto-numbering
-- **Download:** `/invoices/{id}/download`
+- **Download URLs:**
+    - Factures: `/invoices/{id}/download`
+    - États de Sortie: `/stock/{id}/download`
 
 ---
 
@@ -239,10 +241,10 @@ DB_PASSWORD=your_password
 ### Server Not Responding
 ```bash
 # Check if server is running
-netstat -ano | findstr :5000
+netstat -ano | findstr :8000
 
 # Restart server
-php artisan serve --port=5000
+php artisan serve --port=8000
 ```
 
 ### Database Issues

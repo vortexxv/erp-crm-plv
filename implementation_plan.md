@@ -58,11 +58,13 @@ Développement d'une application web de gestion intégrée (ERP/CRM) pour une en
 3. **Phase 3: Sales Engine (MVP)**
    - Client Management
    - Quotation Builder (Manual price)
-   - PDF Generation
+   - [x] Quotation Builder (Manual price)
+   - [x] PDF Generation (Invoices ready, Quotations/Orders pending)
 4. **Phase 4: Production & Stock**
-   - Work Orders
-   - Consumption Logs
-   - Simple Stock
+   - [x] Work Orders
+   - [x] Consumption Logs
+   - [x] Simple Stock
+   - [x] Stock Move PDF (Verification)
 5. **Phase 5: Finance & Field Service**
    - Invoicing, Petty Cash
    - Mobile View for Technicians

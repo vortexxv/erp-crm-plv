@@ -65,8 +65,9 @@ class ManufacturingOrderController extends Controller
     public function edit(string $id)
     {
         return inertia('ManufacturingOrders/Edit', [
-            'order' => \App\Models\ManufacturingOrder::with('salesOrder.client', 'consumptions.product')->findOrFail($id),
+            'order' => \App\Models\ManufacturingOrder::with('salesOrder.client', 'consumptions.product', 'expenses.account')->findOrFail($id),
             'products' => \App\Models\Product::all(),
+            'accounts' => \App\Models\PettyCashAccount::all(),
         ]);
     }
 
@@ -85,13 +86,40 @@ class ManufacturingOrderController extends Controller
         // Optional: Automatic stock reduction
         \App\Models\StockMove::create([
             'product_id' => $validated['product_id'],
-            'quantity' => $validated['quantity'],
+            'quantity' => -abs($validated['quantity']),
             'type' => 'out',
             'reference' => 'MO-' . $mo->id,
             'notes' => 'Consumed in Production: ' . ($validated['notes'] ?? ''),
         ]);
 
         return redirect()->back()->with('success', 'Consumption logged and stock updated.');
+    }
+
+    public function storeExpense(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'petty_cash_account_id' => 'required|exists:petty_cash_accounts,id',
+            'amount' => 'required|numeric|min:0',
+            'description' => 'required|string',
+        ]);
+
+        $mo = \App\Models\ManufacturingOrder::findOrFail($id);
+
+        \App\Models\PettyCashTransaction::create([
+            'manufacturing_order_id' => $mo->id,
+            'petty_cash_account_id' => $validated['petty_cash_account_id'],
+            'amount' => $validated['amount'],
+            'description' => $validated['description'],
+            'type' => 'expense',
+            'date' => now(),
+            'user_id' => auth()->id(),
+        ]);
+
+        // Update account balance
+        $account = \App\Models\PettyCashAccount::find($validated['petty_cash_account_id']);
+        $account->decrement('balance', $validated['amount']);
+
+        return redirect()->back()->with('success', 'Expense logged.');
     }
 
     /**
@@ -122,5 +150,46 @@ class ManufacturingOrderController extends Controller
     {
         \App\Models\ManufacturingOrder::findOrFail($id)->delete();
         return redirect()->route('manufacturing_orders.index');
+    }
+
+    public function agentDashboard()
+    {
+        return inertia('ManufacturingOrders/AgentConsumption', [
+            'orders' => \App\Models\ManufacturingOrder::with('salesOrder.client')
+                ->where('status', 'in_progress')
+                ->orWhere('status', 'draft')
+                ->latest()
+                ->get(),
+            'products' => \App\Models\Product::all(),
+        ]);
+    }
+
+    public function storeAgentConsumption(Request $request)
+    {
+        $validated = $request->validate([
+            'manufacturing_order_id' => 'required|exists:manufacturing_orders,id',
+            'product_id' => 'required|exists:products,id',
+            'quantity' => 'required|integer|min:1',
+            'notes' => 'nullable|string',
+        ]);
+
+        $mo = \App\Models\ManufacturingOrder::findOrFail($validated['manufacturing_order_id']);
+
+        $mo->consumptions()->create([
+            'product_id' => $validated['product_id'],
+            'quantity' => $validated['quantity'],
+            'notes' => $validated['notes'],
+        ]);
+
+        // Optional: Automatic stock reduction
+        \App\Models\StockMove::create([
+            'product_id' => $validated['product_id'],
+            'quantity' => -abs($validated['quantity']),
+            'type' => 'out',
+            'reference' => 'MO-' . $mo->id . ' (Agent)',
+            'notes' => 'Consumed by Agent: ' . ($validated['notes'] ?? ''),
+        ]);
+
+        return redirect()->back()->with('success', 'Consommation enregistrée.');
     }
 }

@@ -15,13 +15,14 @@
         - [x] Implement Role Based Access Control (ACL) <!-- id: 8 -->
         - [x] Setup Global Settings (Company info, Logo, etc) <!-- id: 9 -->
 - [x] Simulation & Stress Test (20 Clients) <!-- id: 36 -->
-- [ ] Document Templates System <!-- id: 10 -->
+- [x] Document Templates System <!-- id: 10 -->
 - [x] PIM (Product Information Management) <!-- id: 11 -->
     - [x] Product Database Design <!-- id: 12 -->
     - [x] Frontend Implementation (List & Forms) <!-- id: 13 -->
 - [/] Sales & CRM (The Engine) <!-- id: 14 -->
     - [x] Customer Management <!-- id: 15 -->
     - [x] Quotation Builder (Manual Pricing) <!-- id: 16 -->
+    - [x] PDF Generation (Devis & Commandes) <!-- id: 42 -->
     - [x] Order Management <!-- id: 17 -->
 - [x] Production (MRP) <!-- id: 18 -->
     - [x] Manufacturing Workflows <!-- id: 19 -->
@@ -30,14 +31,30 @@
     - [x] Stock Management (Simple Entry/Exit) <!-- id: 22 -->
 - [x] Field Service <!-- id: 23 -->
     - [x] Interventions & Scheduling <!-- id: 24 -->
-- [x] Finance & Reporting <!-- id: 25 -->
-    - [x] Invoicing & Payments <!-- id: 26 -->
-    - [x] Petty Cash Management <!-- id: 27 -->
-    - [x] Dashboard & KPIs <!-- id: 28 -->
+- [x] **Finance & Petty Cash (Advanced)**
+  - [x] Multi-account support (Main, Workshop, Fuel).
+  - [x] Link to Orders (Sales/MO).
+  - [x] Categorization.
+- [x] **Document Templates**
+  - [x] Backend (Migration, Model, Controller).
+  - [x] Frontend (Vue Pages + Preview).
+  - [x] PDF Generation integration.
+  - [x] Validation (Seeding OK - 4 templates créés).
 - [x] Internationalization (i18n) <!-- id: 32 -->
     - [x] Multi-language support (FR, AR, EN) <!-- id: 33 -->
     - [x] RTL Layout Support <!-- id: 34 -->
     - [x] Centralized Translation System <!-- id: 35 -->
-- [ ] Deployment <!-- id: 29 -->
-    - [ ] Local Testing <!-- id: 30 -->
+- [x] Petty Cash Enhanced <!-- id: 37 -->
+    - [x] Personal accounts per user <!-- id: 38 -->
+    - [x] Account assignment to users <!-- id: 39 -->
+    - [x] Expense categories (fuel, food, etc.) <!-- id: 40 -->
+    - [x] Link to orders/dossiers <!-- id: 41 -->
+
+- [/] Deployment <!-- id: 29 -->
+    - [x] Local Testing (25 tests PHPUnit passent, UI validée) <!-- id: 30 -->
     - [ ] Production Deployment Setup <!-- id: 31 -->
+
+- [x] **Améliorations Janvier 2026**
+  - [x] Extension à 30 clients (10 nouveaux ajoutés)
+  - [x] Interface Devis améliorée (masque de saisie + tableau)
+  - [x] États de Sortie PDF (Bon de sortie stock)

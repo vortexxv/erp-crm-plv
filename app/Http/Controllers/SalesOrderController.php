@@ -87,6 +87,14 @@ class SalesOrderController extends Controller
         //
     }
 
+    public function download(\App\Models\SalesOrder $order)
+    {
+        $order->load(['client', 'lines']);
+        $settings = \App\Models\Setting::where('group', 'company')->pluck('value', 'key');
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.sales_order', compact('order', 'settings'));
+        return $pdf->stream("Bon_de_Commande_{$order->id}.pdf");
+    }
+
     /**
      * Show the form for editing the specified resource.
      */

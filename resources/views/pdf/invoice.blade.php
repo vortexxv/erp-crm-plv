@@ -13,156 +13,303 @@
             padding: 0;
         }
 
+        .header-top-line {
+            height: 4px;
+            background-color: #f39c12;
+            width: 100%;
+            margin-bottom: 10px;
+            margin-top: 5px;
+        }
+
         .container {
-            padding: 40px;
+            padding: 10px 30px;
         }
 
-        .header {
-            border-bottom: 2px solid #3b82f6;
-            padding-bottom: 20px;
-            margin-bottom: 30px;
+        .header-table {
+            width: 100%;
+            margin-bottom: 10px;
         }
 
-        .header table {
+        .logo-box {
+            background-color: #000;
+            color: #f39c12;
+            width: 120px;
+            height: 80px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 24px;
+            border: 2px solid #f39c12;
+            padding-top: 10px;
+            box-sizing: border-box;
+        }
+
+        .company-details {
+            text-align: right;
+            font-size: 10px;
+            line-height: 1.4;
+        }
+
+        .client-box {
+            border: 1px solid #ddd;
+            padding: 10px;
+            width: 45%;
+            margin-bottom: 20px;
+            border-left: 4px solid #333;
+        }
+
+        .client-label {
+            color: #f39c12;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            font-size: 10px;
+        }
+
+        .document-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .document-number {
+            text-align: center;
+            font-size: 16px;
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .date-location {
+            float: right;
+            margin-top: -80px;
+            font-weight: bold;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .items-table th {
+            background-color: #f39c12;
+            color: white;
+            padding: 6px 8px;
+            text-align: left;
+            text-transform: uppercase;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .items-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid white;
+        }
+
+        .items-table tr:nth-child(even) {
+            background-color: #fcf3cf;
+        }
+
+        .items-table tr:nth-child(odd) {
+            background-color: #fff;
+        }
+
+        .total-box {
+            width: 300px;
+            float: right;
+        }
+
+        .total-row-bg {
+            background-color: #f39c12;
+            color: white;
+            padding: 10px;
+            font-weight: bold;
+        }
+
+        .amount-words-box {
+            background-color: #f9f9f9;
+            padding: 10px;
+            clear: both;
+            margin-top: 10px;
+            border-left: 4px solid #f39c12;
+            font-style: italic;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+
+        .footer-line {
+            border-top: 2px solid #f39c12;
+            margin-top: 40px;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 9px;
+            color: #777;
+            position: fixed;
+            bottom: 30px;
             width: 100%;
         }
 
-        .company-info h1 {
-            color: #3b82f6;
-            margin: 0;
-            font-size: 24px;
+        .text-center {
+            text-align: center;
         }
 
-        .invoice-info {
+        .text-right {
             text-align: right;
         }
 
-        .details-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 30px;
-        }
-
-        .details-table th {
-            background-color: #f3f4f6;
-            padding: 10px;
-            border-bottom: 1px solid #d1d5db;
-            text-align: left;
-        }
-
-        .details-table td {
-            padding: 10px;
-            border-bottom: 1px solid #f3f4f6;
-        }
-
-        .totals {
-            margin-top: 30px;
-            float: right;
-            width: 300px;
-        }
-
-        .totals table {
-            width: 100%;
-        }
-
-        .totals td {
-            padding: 5px 0;
-        }
-
-        .total-row {
-            font-weight: bold;
-            font-size: 16px;
-            color: #3b82f6;
-            border-top: 1px solid #d1d5db;
-        }
-
-        .footer {
-            position: fixed;
-            bottom: 40px;
-            left: 40px;
-            right: 40px;
-            text-align: center;
-            border-top: 1px solid #d1d5db;
-            padding-top: 20px;
-            font-size: 10px;
-            color: #6b7280;
+        .text-danger {
+            color: #e74c3c;
         }
     </style>
 </head>
 
 <body>
     <div class="container">
-        <div class="header">
-            <table>
-                <tr>
-                    <td class="company-info">
-                        <h1>PLV & Signalétique</h1>
-                        <p>123 Zone Industrielle, Alger<br>
-                            Tél: +213 21 00 00 00<br>
-                            Email: contact@plv.dz</p>
-                    </td>
-                    <td class="invoice-info">
-                        <h2 style="margin:0">FACTURE</h2>
-                        <p>Numéro: <strong>{{ $invoice->number }}</strong><br>
-                            Date: {{ $invoice->created_at->format('d/m/Y') }}<br>
-                            Échéance: {{ $invoice->due_date->format('d/m/Y') }}</p>
-                    </td>
-                </tr>
-            </table>
+        <table class="header-table">
+            <tr>
+                <td style="width: 150px;">
+                    @if(isset($settings['company_logo']) && !empty($settings['company_logo']) && file_exists(public_path('storage/logos/' . $settings['company_logo'])))
+                        <div style="width: 120px; text-align: center;">
+                            <img src="{{ public_path('storage/logos/' . $settings['company_logo']) }}"
+                                style="max-width: 100%; max-height: 60px;">
+                        </div>
+                    @else
+                        <div class="logo-box">
+                            {{ substr($settings['company_name'] ?? 'VM', 0, 2) }}<br>
+                            <span style="font-size:9px;">{{ $settings['company_name'] ?? 'Visual Marketing' }}</span>
+                        </div>
+                        <div style="font-size: 9px; font-weight: bold; margin-top: 5px; color: #f39c12;">
+                            {{ $settings['company_name'] ?? 'SARL VISUAL MARKETING' }}
+                        </div>
+                    @endif
+                </td>
+                <td class="company-details" style="vertical-align: top;">
+                    <table style="width: 100%;">
+                        <tr>
+                            <td class="text-right" style="font-size: 9px; line-height: 1.2;">
+                                <strong>{{ $settings['company_name'] ?? 'SARL VISUAL MARKETING' }}</strong><br>
+                                {{ $settings['company_address'] ?? 'Alger' }}
+                            </td>
+                            <td class="text-right" style="width: 120px; font-size: 9px; line-height: 1.2;">
+                                T: {{ $settings['company_phone'] ?? '0000 00 00 00' }}<br>
+                                E: {{ $settings['company_email'] ?? 'contact@example.com' }}<br>
+                                RC: {{ $settings['company_rc'] ?? '-' }}<br>
+                                NIF: {{ $settings['company_nif'] ?? '-' }}
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <div class="header-top-line"></div>
+
+        <div class="client-box">
+            <div class="client-label">FACTURE À</div>
+            <div style="font-weight: bold; font-size: 14px;">{{ $invoice->client->company_name }}</div>
+            <div>{{ $invoice->client->address }}</div>
+            <div style="margin-top: 8px; font-size: 10px;">
+                <table style="width: 100%;">
+                    <tr>
+                        <td style="width: 50%;">@if($invoice->client->rc) <strong>RC:</strong>
+                        {{ $invoice->client->rc }} @endif</td>
+                        <td>@if($invoice->client->nif) <strong>NIF:</strong> {{ $invoice->client->nif }} @endif</td>
+                    </tr>
+                    <tr>
+                        <td>@if($invoice->client->nis) <strong>NIS:</strong> {{ $invoice->client->nis }} @endif</td>
+                        <td>@if($invoice->client->code_art) <strong>ART:</strong> {{ $invoice->client->code_art }}
+                        @endif</td>
+                    </tr>
+                </table>
+            </div>
         </div>
 
-        <div class="client-info">
-            <h3 style="margin:0">Facturé à:</h3>
-            <p><strong>{{ $invoice->client->company_name }}</strong><br>
-                {{ $invoice->client->address }}<br>
-                {{ $invoice->client->email }}</p>
-        </div>
+        <div class="date-location">Alger, le {{ $invoice->created_at->format('d/m/Y') }}</div>
+        <div class="document-title">FACTURE</div>
+        <div class="document-number">N° {{ $invoice->number }}</div>
 
-        <table class="details-table">
+        <table class="items-table">
             <thead>
                 <tr>
-                    <th>Description</th>
-                    <th style="text-align: center;">Qté</th>
-                    <th style="text-align: right;">P.U</th>
-                    <th style="text-align: right;">Total</th>
+                    <th style="width: 50px;" class="text-center">N°</th>
+                    <th>DÉSIGNATION</th>
+                    <th class="text-center">QTÉ</th>
+                    <th class="text-right">P.U (HT)</th>
+                    <th class="text-right">TOTAL (HT)</th>
                 </tr>
             </thead>
             <tbody>
-                @foreach($invoice->lines as $line)
+                @foreach($invoice->lines as $index => $line)
                     <tr>
+                        <td class="text-center">{{ $index + 1 }}</td>
                         <td>{{ $line->description }}</td>
-                        <td style="text-align: center;">{{ $line->quantity }}</td>
-                        <td style="text-align: right;">{{ number_format($line->unit_price, 2) }}</td>
-                        <td style="text-align: right;">{{ number_format($line->total_price, 2) }}</td>
+                        <td class="text-center">{{ $line->quantity }}</td>
+                        <td class="text-right">{{ number_format($line->unit_price, 2) }}</td>
+                        <td class="text-right">{{ number_format($line->total_price, 2) }}</td>
                     </tr>
                 @endforeach
+                @php
+                    $emptyRows = max(0, 8 - count($invoice->lines));
+                @endphp
+                @for($i = 0; $i < $emptyRows; $i++)
+                    <tr>
+                        <td style="height: 25px;">&nbsp;</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                @endfor
             </tbody>
         </table>
 
-        <div class="totals">
-            <table>
+        <div class="total-box">
+            <table style="width: 100%;">
+                @php
+                    $ht = $invoice->total;
+                    $tva = $invoice->has_vat ? $ht * 0.19 : 0;
+                    $ttc = $ht + $tva;
+                @endphp
                 <tr>
-                    <td>Sous-total:</td>
-                    <td style="text-align: right;">{{ number_format($invoice->total, 2) }} DZD</td>
+                    <td class="text-right" style="padding: 5px;"><strong>TOTAL HT :</strong></td>
+                    <td class="text-right" style="padding: 5px; font-weight: bold;">
+                        {{ number_format($ht, 2) }} DA
+                    </td>
                 </tr>
-                <tr class="total-row">
-                    <td>TOTAL:</td>
-                    <td style="text-align: right;">{{ number_format($invoice->total, 2) }} DZD</td>
-                </tr>
+                @if($invoice->has_vat)
+                    <tr>
+                        <td class="text-right" style="padding: 5px;"><strong>TVA (19%) :</strong></td>
+                        <td class="text-right" style="padding: 5px;">
+                            {{ number_format($tva, 2) }} DA
+                        </td>
+                    </tr>
+                @endif
                 <tr>
-                    <td>Montant payé:</td>
-                    <td style="text-align: right;">{{ number_format($invoice->paid_amount, 2) }} DZD</td>
-                </tr>
-                <tr>
-                    <td>Reste à payer:</td>
-                    <td style="text-align: right; color: #ef4444;">
-                        {{ number_format($invoice->total - $invoice->paid_amount, 2) }} DZD</td>
+                    <td colspan="2" class="total-row-bg text-right">
+                        TOTAL TTC : {{ number_format($ttc, 2) }} DA
+                    </td>
                 </tr>
             </table>
         </div>
 
-        <div class="footer">
-            <p>Merci pour votre confiance. PLV & Signalétique - RC: 12345/00-16 - NIF: 000123456789 - AI: 1600123456</p>
+        <div class="amount-words-box">
+            Arrêté la présente facture à la somme de :
+            <strong>{{ \App\Helpers\NumberToWords::transform($ttc) }}</strong>.
+        </div>
+
+        <div class="signature">L'Entreprise<br><br><br></div>
+
+        <div class="footer-line">
+            {{ $settings['company_name'] ?? 'SARL VISUAL MARKETING' }} - RC: {{ $settings['company_rc'] ?? '-' }} - NIF:
+            {{ $settings['company_nif'] ?? '-' }} - Code Art: {{ $settings['company_code_art'] ?? '-' }} - RIB:
+            {{ $settings['company_rib'] ?? '-' }}<br>
+            {{ $settings['company_address'] ?? 'Alger' }}
         </div>
     </div>
 </body>

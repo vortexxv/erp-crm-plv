@@ -21,16 +21,16 @@ const deleteClient = (id) => {
 
     <AuthenticatedLayout>
         <template #header>
-            <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">{{ t('clients') }}</h2>
+            <h2 class="font-semibold text-xl leading-tight text-white">{{ t('clients') }}</h2>
         </template>
 
         <div class="py-12">
-            <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                    <div class="p-6 text-gray-900 dark:text-gray-100">
+            <div class="space-y-8">
+                <div class="bg-gray-900 rounded-3xl p-8 border border-gray-800">
+                    <div class="text-white">
                         <div class="flex justify-between mb-6">
-                            <h3 class="text-lg font-medium">{{ t('clients') }}</h3>
-                            <Link :href="route('clients.create')" class="bg-blue-600 px-4 py-2 text-white rounded hover:bg-blue-500">
+                            <h3 class="text-lg font-bold mb-4 text-white">{{ t('clients') }}</h3>
+                            <Link :href="route('clients.create')" class="bg-blue-600 px-4 py-2 text-white rounded-md hover:bg-blue-500 transition">
                                 + {{ t('create') }}
                             </Link>
                         </div>
@@ -38,7 +38,7 @@ const deleteClient = (id) => {
                         <div class="overflow-x-auto">
                             <table class="w-full text-left">
                                 <thead>
-                                    <tr class="border-b dark:border-gray-700">
+                                    <tr class="border-b border-gray-700">
                                         <th class="px-4 py-2">{{ t('company_name') }}</th>
                                         <th class="px-4 py-2">{{ t('contact_name') }}</th>
                                         <th class="px-4 py-2">{{ t('phone') }}</th>
@@ -47,16 +47,16 @@ const deleteClient = (id) => {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="client in clients" :key="client.id" class="border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700">
-                                        <td class="px-4 py-3 font-medium">{{ client.company_name }}</td>
+                                    <tr v-for="client in clients" :key="client.id" class="border-b border-gray-800 hover:bg-gray-900/50">
+                                        <td class="px-4 py-3 font-medium text-white">{{ client.company_name }}</td>
                                         <td class="px-4 py-3">{{ client.contact_name || '-' }}</td>
                                         <td class="px-4 py-3">{{ client.phone || '-' }}</td>
                                         <td class="px-4 py-3">{{ client.email || '-' }}</td>
                                         <td class="px-4 py-3 flex space-x-3">
-                                            <Link :href="route('clients.edit', client.id)" class="text-blue-600 hover:underline">
+                                            <Link :href="route('clients.edit', client.id)" class="text-blue-500 hover:underline">
                                                 {{ t('edit') }}
                                             </Link>
-                                            <button @click="deleteClient(client.id)" class="text-red-600 hover:underline">
+                                            <button @click="deleteClient(client.id)" class="text-red-500 hover:underline">
                                                 {{ t('delete') }}
                                             </button>
                                         </td>

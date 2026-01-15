@@ -41,7 +41,11 @@ class ClientController extends Controller
             'code_art' => 'nullable|string',
         ]);
 
-        \App\Models\Client::create($validated);
+        $client = \App\Models\Client::create($validated);
+
+        if ($request->wantsJson()) {
+            return response()->json($client);
+        }
 
         return redirect()->route('clients.index');
     }

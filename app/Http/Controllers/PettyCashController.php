@@ -14,35 +14,78 @@ class PettyCashController extends Controller
     public function index(Request $request)
     {
         $accountId = $request->get('account_id');
+        $showPersonal = $request->get('personal', false);
 
-        $query = PettyCashTransaction::with(['user', 'account', 'salesOrder.client', 'manufacturingOrder']);
+        // Get accounts based on filter
+        $accountsQuery = PettyCashAccount::with('user');
+        
+        // Users can only see their own personal accounts + all general accounts
+        if (!auth()->user()->hasRole('admin')) {
+            $accountsQuery->where(function($query) {
+                $query->where('is_personal', false)
+                      ->orWhere('user_id', auth()->id());
+            });
+        }
+        
+        if ($showPersonal) {
+            $accountsQuery->personal();
+        }
+
+        $accounts = $accountsQuery->get();
+
+        // Get transactions
+        $query = PettyCashTransaction::with(['user', 'account', 'salesOrder.client', 'manufacturingOrder'])
+            ->whereHas('account', function($q) {
+                if (!auth()->user()->hasRole('admin')) {
+                    $q->where(function($q2) {
+                        $q2->where('is_personal', false)
+                            ->orWhere('user_id', auth()->id());
+                    });
+                }
+            });
 
         if ($accountId) {
             $query->where('petty_cash_account_id', $accountId);
         }
 
         $transactions = $query->latest()->get();
-        $accounts = PettyCashAccount::all();
-
         $selectedAccount = $accountId ? PettyCashAccount::find($accountId) : null;
-        $balance = $selectedAccount ? $selectedAccount->balance : PettyCashAccount::all()->sum(fn($a) => $a->balance);
+        
+        // Calculate balance
+        if ($selectedAccount) {
+            $balance = $selectedAccount->balance;
+        } else {
+            $balance = $accounts->sum(fn($a) => $a->balance);
+        }
 
         return Inertia::render('PettyCash/Index', [
             'transactions' => $transactions,
             'accounts' => $accounts,
             'selectedAccountId' => (int) $accountId,
-            'balance' => $balance
+            'balance' => $balance,
+            'showPersonal' => (bool) $showPersonal
         ]);
     }
 
     public function create(Request $request)
     {
+        // Get accounts user can use
+        $accountsQuery = PettyCashAccount::query();
+        
+        if (!auth()->user()->hasRole('admin')) {
+            $accountsQuery->where(function($query) {
+                $query->where('is_personal', false)
+                      ->orWhere('user_id', auth()->id());
+            });
+        }
+
         return Inertia::render('PettyCash/Create', [
-            'accounts' => PettyCashAccount::all(),
-            'sales_orders' => SalesOrder::with('client')->latest()->get(),
-            'manufacturing_orders' => ManufacturingOrder::with('salesOrder.client')->latest()->get(),
+            'accounts' => $accountsQuery->get(),
+            'sales_orders' => SalesOrder::with('client')->where('status', '!=', 'cancelled')->latest()->get(),
+            'manufacturing_orders' => ManufacturingOrder::with('salesOrder.client')->where('status', '!=', 'done')->latest()->get(),
             'preselected_account_id' => (int) $request->get('account_id'),
-            'categories' => ['general', 'fuel', 'food', 'office_supplies', 'repairs', 'other']
+            'preselected_type' => $request->get('type', 'expense'), // default to expense
+            'categories' => ['general', 'fuel', 'food', 'office_supplies', 'repairs', 'other', 'transport', 'materials']
         ]);
     }
 
@@ -59,6 +102,12 @@ class PettyCashController extends Controller
             'manufacturing_order_id' => 'nullable|exists:manufacturing_orders,id',
         ]);
 
+        // Verify user has access to this account
+        $account = PettyCashAccount::find($validated['petty_cash_account_id']);
+        if (!auth()->user()->hasRole('admin') && $account->user_id !== auth()->id() && $account->is_personal) {
+            abort(403, 'Access denied to this account');
+        }
+
         $validated['user_id'] = auth()->id();
 
         PettyCashTransaction::create($validated);
@@ -69,6 +118,11 @@ class PettyCashController extends Controller
 
     public function destroy(PettyCashTransaction $pettyCash)
     {
+        // Verify ownership
+        if (!auth()->user()->hasRole('admin') && $pettyCash->account->user_id !== auth()->id() && $pettyCash->account->is_personal) {
+            abort(403, 'Access denied');
+        }
+
         $accountId = $pettyCash->petty_cash_account_id;
         $pettyCash->delete();
 

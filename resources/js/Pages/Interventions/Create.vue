@@ -32,20 +32,20 @@ const submit = () => {
 
     <AuthenticatedLayout>
         <template #header>
-            <h2 class="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200">
+            <h2 class="text-xl font-semibold leading-tight text-white">
                 {{ t('create') }} - {{ t('interventions') || 'Intervention' }}
             </h2>
         </template>
 
         <div class="py-12">
-            <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
-                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
-                    <form @submit.prevent="submit" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-8">
+                <div class="bg-gray-900 rounded-3xl p-8 border border-gray-800">
+                    <form @submit.prevent="submit" class="grid grid-cols-1 md:grid-cols-2 gap-6 text-white">
                         <div>
                             <InputLabel :value="t('sales_orders')" />
                             <select
                                 v-model="form.sales_order_id"
-                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-900 dark:border-gray-700"
+                                class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 transition-all text-sm text-white"
                                 required
                             >
                                 <option value="">{{ t('select_option') }}</option>
@@ -60,7 +60,7 @@ const submit = () => {
                             <InputLabel :value="t('status')" />
                             <select
                                 v-model="form.status"
-                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-900 dark:border-gray-700"
+                                class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 transition-all text-sm text-white"
                             >
                                 <option value="scheduled">{{ t('scheduled') || 'Scheduled' }}</option>
                                 <option value="in_progress">{{ t('in_progress') }}</option>
@@ -76,7 +76,6 @@ const submit = () => {
                                 v-model="form.date"
                                 type="date"
                                 class="mt-1 block w-full"
-                                required
                             />
                             <InputError class="mt-2" :message="form.errors.date" />
                         </div>
@@ -105,14 +104,14 @@ const submit = () => {
                             <InputLabel :value="t('notes')" />
                             <textarea
                                 v-model="form.notes"
-                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-900 dark:border-gray-700"
+                                class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 transition-all text-sm text-white"
                                 rows="3"
                             ></textarea>
                             <InputError class="mt-2" :message="form.errors.notes" />
                         </div>
 
                         <div class="md:col-span-2">
-                            <PrimaryButton :disabled="form.processing">{{ t('save') }}</PrimaryButton>
+                            <PrimaryButton :disabled="form.processing" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-blue-900/40">{{ t('save') }}</PrimaryButton>
                         </div>
                     </form>
                 </div>

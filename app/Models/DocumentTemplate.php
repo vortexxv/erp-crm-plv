@@ -12,4 +12,9 @@ class DocumentTemplate extends Model
         'is_default' => 'boolean',
         'settings' => 'array',
     ];
+
+    public static function render($content, $data)
+    {
+        return \Illuminate\Support\Facades\Blade::render($content, $data);
+    }
 }

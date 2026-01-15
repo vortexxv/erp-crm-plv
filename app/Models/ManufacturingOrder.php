@@ -21,4 +21,9 @@ class ManufacturingOrder extends Model
     {
         return $this->hasMany(MaterialConsumption::class);
     }
+
+    public function expenses()
+    {
+        return $this->hasMany(PettyCashTransaction::class);
+    }
 }

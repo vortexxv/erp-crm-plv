@@ -17,4 +17,10 @@ class Client extends Model
         'nis',
         'code_art'
     ];
+
+    public function invoices()
+    {
+        return $this->hasMany(Invoice::class);
+    }
 }
+

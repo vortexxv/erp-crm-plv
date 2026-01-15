@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class StockMoveController extends Controller
 {
@@ -91,5 +92,20 @@ class StockMoveController extends Controller
     {
         \App\Models\StockMove::findOrFail($id)->delete();
         return redirect()->route('stock.index');
+    }
+
+    /**
+     * Download PDF for a stock move (État de Sortie).
+     */
+    public function downloadPdf(string $id)
+    {
+        $move = \App\Models\StockMove::with('product')->findOrFail($id);
+        $settings = \App\Models\Setting::where('group', 'company')->pluck('value', 'key');
+
+        $pdf = Pdf::loadView('pdf.stock_move', compact('move', 'settings'));
+
+        $filename = 'etat_sortie_' . str_pad($move->id, 5, '0', STR_PAD_LEFT) . '.pdf';
+
+        return $pdf->stream($filename);
     }
 }

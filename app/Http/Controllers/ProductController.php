@@ -2,17 +2,23 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Foundation\Validation\ValidatesRequests;
 
 class ProductController extends Controller
 {
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
+        $this->authorize('viewAny', Product::class);
+
         return inertia('Products/Index', [
-            'products' => \App\Models\Product::all()
+            'products' => Product::all()
         ]);
     }
 
@@ -21,6 +27,8 @@ class ProductController extends Controller
      */
     public function create()
     {
+        $this->authorize('create', Product::class);
+
         return inertia('Products/Create');
     }
 
@@ -29,16 +37,19 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorize('create', Product::class);
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'type' => 'required|in:u,m2',
             'price' => 'required|numeric|min:0',
+            'subcontractor_price' => 'nullable|numeric|min:0',
             'description' => 'nullable|string',
         ]);
 
-        \App\Models\Product::create($validated);
+        Product::create($validated);
 
-        return redirect()->route('products.index');
+        return redirect()->route('products.index')->with('success', 'Produit créé avec succès.');
     }
 
     /**
@@ -46,7 +57,10 @@ class ProductController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $product = Product::findOrFail($id);
+        $this->authorize('view', $product);
+
+        return inertia('Products/Show', ['product' => $product]);
     }
 
     /**
@@ -54,9 +68,10 @@ class ProductController extends Controller
      */
     public function edit(string $id)
     {
-        return inertia('Products/Edit', [
-            'product' => \App\Models\Product::findOrFail($id)
-        ]);
+        $product = Product::findOrFail($id);
+        $this->authorize('update', $product);
+
+        return inertia('Products/Edit', ['product' => $product]);
     }
 
     /**
@@ -64,17 +79,20 @@ class ProductController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        $product = Product::findOrFail($id);
+        $this->authorize('update', $product);
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'type' => 'required|in:u,m2',
             'price' => 'required|numeric|min:0',
+            'subcontractor_price' => 'nullable|numeric|min:0',
             'description' => 'nullable|string',
         ]);
 
-        $product = \App\Models\Product::findOrFail($id);
         $product->update($validated);
 
-        return redirect()->route('products.index');
+        return redirect()->route('products.index')->with('success', 'Produit mis à jour avec succès.');
     }
 
     /**
@@ -82,7 +100,11 @@ class ProductController extends Controller
      */
     public function destroy(string $id)
     {
-        \App\Models\Product::findOrFail($id)->delete();
-        return redirect()->route('products.index');
+        $product = Product::findOrFail($id);
+        $this->authorize('delete', $product);
+
+        $product->delete();
+
+        return redirect()->route('products.index')->with('success', 'Produit supprimé avec succès.');
     }
 }

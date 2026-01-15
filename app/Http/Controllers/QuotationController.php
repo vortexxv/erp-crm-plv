@@ -71,7 +71,15 @@ class QuotationController extends Controller
      */
     public function show(string $id)
     {
-        // To be implemented: PDF Generation
+        // 
+    }
+
+    public function download(\App\Models\Quotation $quotation)
+    {
+        $quotation->load(['client', 'lines']);
+        $settings = \App\Models\Setting::where('group', 'company')->pluck('value', 'key');
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.quotation', compact('quotation', 'settings'));
+        return $pdf->stream("Devis_{$quotation->id}.pdf");
     }
 
     /**

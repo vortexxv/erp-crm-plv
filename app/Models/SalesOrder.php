@@ -6,10 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class SalesOrder extends Model
 {
-    protected $fillable = ['client_id', 'quotation_id', 'status', 'total', 'due_date'];
+    protected $fillable = ['client_id', 'quotation_id', 'due_date', 'status', 'total', 'has_vat'];
 
     protected $casts = [
         'due_date' => 'date',
+        'has_vat' => 'boolean',
     ];
 
     public function client()
